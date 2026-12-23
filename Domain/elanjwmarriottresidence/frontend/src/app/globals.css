@@ -1,0 +1,529 @@
+@import "tailwindcss";
+
+:root {
+  --elan-black: #0c0c0c;
+  --elan-ink: #1a1a1a;
+  --elan-gold: #c4a265;
+  --elan-gold-soft: #d4b87a;
+  --elan-white: #ffffff;
+  --elan-mist: #f7f5f2;
+  --elan-muted: #5f5a52;
+  --elan-line: rgba(196, 162, 101, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--elan-mist);
+  color: var(--elan-muted);
+}
+
+a {
+  color: inherit;
+}
+
+.elan-page {
+  overflow-x: hidden;
+}
+
+/* —— Hero —— */
+.elan-hero {
+  position: relative;
+  min-height: 100svh;
+  color: var(--elan-white);
+  display: grid;
+  align-content: end;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) 3.5rem;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.72) 100%),
+    url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=80")
+      center / cover no-repeat;
+}
+
+.elan-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
+  z-index: 2;
+}
+
+.elan-logo {
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: 1.65rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--elan-white);
+  font-weight: 500;
+  text-transform: lowercase;
+}
+
+.elan-top-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.elan-top-links a {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.elan-top-links a.cta {
+  color: var(--elan-gold);
+}
+
+.elan-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.75rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .elan-hero-grid {
+    grid-template-columns: 1.4fr 0.85fr;
+    align-items: end;
+  }
+}
+
+.elan-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--elan-gold);
+  margin: 0 0 1rem;
+}
+
+.elan-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--elan-gold);
+}
+
+.elan-hero h1 {
+  margin: 0;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  line-height: 1.05;
+  font-weight: 500;
+  max-width: 16ch;
+  color: var(--elan-white);
+}
+
+.elan-hero-support {
+  margin: 1.1rem 0 0;
+  max-width: 34rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+}
+
+.elan-hero-cta {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--elan-white);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.elan-spotlight {
+  border: 1px solid var(--elan-line);
+  background: rgba(12, 12, 12, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 1.25rem 1.35rem;
+  max-width: 22rem;
+}
+
+.elan-spotlight .label {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--elan-gold);
+}
+
+.elan-spotlight h2 {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--elan-white);
+}
+
+.elan-spotlight .meta {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.elan-spotlight a {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--elan-gold);
+  text-decoration: none;
+}
+
+.elan-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* —— Sections —— */
+.elan-section {
+  padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+}
+
+.elan-wrap {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin: 0 auto;
+}
+
+.elan-stats {
+  background: var(--elan-ink);
+  color: var(--elan-white);
+  padding: 2.25rem 0;
+}
+
+.elan-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .elan-stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.elan-stats strong {
+  display: block;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--elan-gold);
+  font-weight: 500;
+}
+
+.elan-stats span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.elan-section-kicker {
+  margin: 0 0 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--elan-gold);
+}
+
+.elan-h2 {
+  margin: 0;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: clamp(1.85rem, 3.8vw, 2.85rem);
+  line-height: 1.15;
+  color: var(--elan-ink);
+  font-weight: 500;
+  max-width: 22ch;
+}
+
+.elan-lead {
+  margin: 1.15rem 0 0;
+  max-width: 40rem;
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+.elan-pillars {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 800px) {
+  .elan-pillars {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.elan-pillar {
+  padding: 1.5rem 1.35rem;
+  background: var(--elan-white);
+  border-top: 2px solid var(--elan-gold);
+}
+
+.elan-pillar h3 {
+  margin: 0;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--elan-ink);
+  font-weight: 500;
+}
+
+.elan-pillar p {
+  margin: 0.75rem 0 0;
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+
+.elan-features {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 700px) {
+  .elan-features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.elan-feature {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid rgba(95, 90, 82, 0.18);
+}
+
+.elan-feature h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--elan-ink);
+}
+
+.elan-feature p {
+  margin: 0.5rem 0 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.elan-configs {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+
+.elan-configs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(95, 90, 82, 0.18);
+  flex-wrap: wrap;
+}
+
+.elan-configs strong {
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--elan-ink);
+  font-weight: 500;
+}
+
+.elan-configs span {
+  color: var(--elan-muted);
+}
+
+.elan-notice {
+  margin-top: 1.25rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--elan-muted);
+  max-width: 40rem;
+}
+
+.elan-dark {
+  background: var(--elan-ink);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.elan-dark .elan-h2 {
+  color: var(--elan-white);
+}
+
+.elan-dark .elan-section-kicker {
+  color: var(--elan-gold);
+}
+
+.elan-connect {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 700px) {
+  .elan-connect {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.elan-connect div {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(196, 162, 101, 0.28);
+}
+
+.elan-connect strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--elan-gold);
+}
+
+.elan-connect span {
+  display: block;
+  margin-top: 0.4rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.elan-gallery {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 800px) {
+  .elan-gallery {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.elan-gallery figure {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+}
+
+.elan-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  min-height: 220px;
+}
+
+.elan-gallery figcaption {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--elan-white);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.elan-faq details {
+  border-bottom: 1px solid rgba(95, 90, 82, 0.18);
+  padding: 1rem 0;
+}
+
+.elan-faq summary {
+  cursor: pointer;
+  font-family: var(--font-elan-serif), Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--elan-ink);
+}
+
+.elan-faq details p {
+  margin: 0.65rem 0 0;
+  line-height: 1.65;
+  max-width: 42rem;
+}
+
+.elan-enquire {
+  background: var(--elan-white);
+}
+
+.elan-form {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+  max-width: 28rem;
+}
+
+.elan-form input {
+  border: 1px solid rgba(95, 90, 82, 0.25);
+  background: var(--elan-mist);
+  padding: 0.9rem 1rem;
+  font: inherit;
+  color: var(--elan-ink);
+}
+
+.elan-form button {
+  border: 0;
+  background: var(--elan-ink);
+  color: var(--elan-white);
+  padding: 0.95rem 1.25rem;
+  font: inherit;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.elan-form button:hover {
+  background: #2a2a2a;
+}
+
+.elan-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.elan-footer {
+  background: var(--elan-black);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 2.5rem 0 3rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.elan-footer a {
+  color: var(--elan-gold-soft);
+  text-decoration: none;
+}
+
+.elan-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}

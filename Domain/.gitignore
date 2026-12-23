@@ -1,0 +1,18 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js builds
+.next/
+**/.next/
+
+# Deployment archives
+lodhagroup/lodha-app.tgz
+lodhagroup/deploy-bundle/
+
+# Environment
+.env
+.env.local
+elangroup/frontend/elan-standalone.tar.gz
+elangroup/frontend/elan-standalone.tar.gz

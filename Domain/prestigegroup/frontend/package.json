@@ -1,0 +1,52 @@
+{
+  "name": "prestigegroup-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -H 0.0.0.0 -p 3014",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3014",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-regular-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.1.1",
+    "@hookform/resolvers": "^5.2.2",
+    "@investoravenue/frontend-core": "workspace:*",
+    "@investoravenue/theme-types": "workspace:*",
+    "@investoravenue/frontend-runtime": "workspace:*",
+    "@investoravenue/theme-catalog": "workspace:*",
+    "@reduxjs/toolkit": "^2.12.0",
+    "@svg-maps/india": "^2.0.0",
+    "@tanstack/react-query": "^5.90.21",
+    "@tiptap/extension-text-align": "^3.31.0",
+    "@tiptap/extension-underline": "^3.31.0",
+    "@tiptap/react": "^3.31.0",
+    "@tiptap/starter-kit": "^3.31.0",
+    "clsx": "^2.1.1",
+    "country-state-city": "^3.2.1",
+    "mobile-detect": "^1.4.5",
+    "next": "^16.2.6",
+    "next-auth": "^4.24.15",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-hook-form": "^7.71.2",
+    "react-hot-toast": "^2.6.0",
+    "react-redux": "^9.3.0",
+    "swiper": "^11.2.10",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.1",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
