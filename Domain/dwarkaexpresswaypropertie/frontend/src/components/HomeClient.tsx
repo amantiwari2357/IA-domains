@@ -87,39 +87,36 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero — 99acres style blue overlay */}
-      <section className="relative overflow-hidden bg-[#005cb9] text-white">
-        <div className="absolute inset-0 opacity-10" style={{ background: "radial-gradient(60rem 30rem at 80% -10%, #ffcc00 0%, transparent 60%), radial-gradient(40rem 30rem at -10% 110%, #16305c 0%, transparent 60%)" }} />
+      {/* Hero — 100acres style banner with image background */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80')" }} />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#ffcc00]">{site.areaLabel} Property Experts</p>
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">{site.areaLabel} Property Experts</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">
-            Find your perfect property in <span className="text-[#ffcc00]">{site.areaLabel}</span>
+            Find your perfect property in <span className="text-yellow-400">{site.areaLabel}</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-white/90 sm:text-lg">{site.description}</p>
 
-          {/* Search bar overlay */}
-          <form onSubmit={goSearch} className="mt-8 rounded-2xl bg-white p-2 text-slate-900 shadow-xl sm:flex">
-            <div className="flex flex-1 gap-2 border-b border-slate-200 pb-2 sm:border-b-0 sm:pb-0 sm:border-r">
-              <span className="flex items-center gap-2 px-3 py-2 text-sm font-bold text-[#005cb9]">
-                {site.areaLabel}
-              </span>
+          {/* Search bar - 100acres style */}
+          <form onSubmit={goSearch} className="mt-8 rounded-lg bg-white p-3 text-slate-900 shadow-2xl sm:flex sm:p-2">
+            <div className="flex flex-1 gap-2 sm:gap-0">
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search City, Locality or Project..."
-                className="flex-1 rounded-lg border border-slate-200 px-4 py-2 text-sm outline-none focus:border-[#005cb9]"
+                placeholder="Search properties, localities..."
+                className="flex-1 rounded border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 sm:rounded-l-lg sm:rounded-r-none sm:border-r-0"
               />
             </div>
-            <div className="mt-2 flex gap-2 sm:mt-0 sm:w-auto">
+            <div className="mt-2 flex gap-2 sm:mt-0">
               <select
                 value={locality}
                 onChange={(e) => setLocality(e.target.value)}
-                className="flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm outline-none focus:border-[#005cb9] sm:w-40"
+                className="flex-1 rounded border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 sm:w-40 sm:rounded-none sm:border-r-0"
               >
                 <option value="">All localities</option>
                 {topLocalities.map(([l]) => <option key={l} value={l}>{l}</option>)}
               </select>
-              <button type="submit" className="rounded-lg bg-[#ff0000] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#cc0000]">
+              <button type="submit" className="rounded bg-red-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-red-700 sm:rounded-r-lg">
                 Search
               </button>
             </div>
@@ -131,7 +128,7 @@ export function HomeClient() {
                 <Link
                   key={p.slug || i}
                   href={`/projects/${encodeURIComponent(p.slug || "")}/`}
-                  className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur transition hover:bg-white/10"
+                  className="group overflow-hidden rounded-xl border border-white/20 bg-white/10 backdrop-blur transition hover:bg-white/20"
                 >
                   <div className="h-32 overflow-hidden bg-slate-800">
                     {p.main_image ? (
@@ -141,8 +138,8 @@ export function HomeClient() {
                   </div>
                   <div className="p-3">
                     <p className="truncate text-sm font-bold">{p.project_name || p.title}</p>
-                    <p className="mt-0.5 truncate text-xs text-slate-400">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
-                    <p className="mt-1 text-xs font-bold text-[#4ade80]">{p.price_range || p.asking_price || "View details"}</p>
+                    <p className="mt-0.5 truncate text-xs text-white/70">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
+                    <p className="mt-1 text-xs font-bold text-green-400">{p.price_range || p.asking_price || "View details"}</p>
                   </div>
                 </Link>
               ))}
