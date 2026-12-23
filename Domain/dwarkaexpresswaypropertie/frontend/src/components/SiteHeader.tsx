@@ -5,24 +5,23 @@ import { useState } from "react";
 import { site, siteUrl } from "@/lib/site";
 
 const nav = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "About", href: "/about/" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Cities", href: "/projects/" },
+  { label: "Budget", href: "/projects/" },
+  { label: "Property Type", href: "/projects/" },
+  { label: "Project Status", href: "/projects/" },
+  { label: "Resale", href: "/projects/" },
+  { label: "Location", href: "/projects/", new: true },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-50 bg-[#005cb9]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#16305c] text-sm font-black text-white">
-            {site.name.slice(0, 2).toUpperCase()}
-          </span>
-          <span className="text-lg font-extrabold tracking-tight text-[#16305c]">
+          <span className="text-xl font-extrabold tracking-tight text-white">
             {site.name}
-            <span className="text-[#249f62]">.com</span>
+            <span className="text-[#ffcc00]">.com</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
@@ -30,44 +29,51 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-600 transition hover:text-[#16305c]"
+              className="text-sm font-semibold text-white transition hover:text-[#ffcc00] flex items-center gap-1"
             >
               {item.label}
+              {item.new && (
+                <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded">
+                  NEW
+                </span>
+              )}
             </Link>
           ))}
-          <a
-            href={site.phoneHref}
-            className="rounded-lg bg-[#249f62] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1d8a52]"
-          >
-            {site.phoneDisplay}
-          </a>
+          <button className="rounded-lg bg-[#ffcc00] px-4 py-2 text-sm font-bold text-gray-900 transition hover:bg-yellow-400">
+            Post Property
+          </button>
         </nav>
         <button
           type="button"
-          className="rounded-lg border border-slate-200 p-2 md:hidden"
+          className="rounded-lg p-2 md:hidden text-white"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2">
             {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
       </div>
       {open ? (
-        <nav className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+        <nav className="border-t border-blue-400 bg-[#005cb9] px-4 py-3 md:hidden">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700"
+              className="block py-2 text-sm font-semibold text-white flex items-center gap-2"
             >
               {item.label}
+              {item.new && (
+                <span className="bg-red-500 text-white text-xs px-1.5 py-0.5 rounded">
+                  NEW
+                </span>
+              )}
             </Link>
           ))}
-          <a href={site.phoneHref} className="mt-2 block rounded-lg bg-[#249f62] px-4 py-2 text-center text-sm font-bold text-white">
-            Call {site.phoneDisplay}
-          </a>
+          <button className="mt-2 block w-full rounded-lg bg-[#ffcc00] px-4 py-2 text-center text-sm font-bold text-gray-900">
+            Post Property
+          </button>
         </nav>
       ) : null}
     </header>
