@@ -4,6 +4,10 @@
   "description": "Investors Avenue builder domain sites + shared packages (pnpm workspace)",
   "scripts": {
     "build:signatureglobal": "pnpm --filter signatureglobal-frontend build",
-    "dev:signatureglobal": "pnpm --filter signatureglobal-frontend dev"
+    "dev:signatureglobal": "pnpm --filter signatureglobal-frontend dev",
+    "dev:gurgaonpropertie": "pnpm --filter gurgaonpropertie-frontend dev",
+    "build:gurgaonpropertie": "pnpm --filter gurgaonpropertie-frontend build",
+    "dev:dwarkaexpresswaypropertie": "pnpm --filter dwarkaexpresswaypropertie-frontend dev",
+    "build:dwarkaexpresswaypropertie": "pnpm --filter dwarkaexpresswaypropertie-frontend build"
   }
 }
