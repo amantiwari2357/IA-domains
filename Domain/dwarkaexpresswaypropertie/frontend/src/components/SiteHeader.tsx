@@ -5,24 +5,26 @@ import { useState } from "react";
 import { site, siteUrl } from "@/lib/site";
 
 const nav = [
-  { label: "Home", href: "/" },
-  { label: "Projects", href: "/projects/" },
-  { label: "About", href: "/about/" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Cities", href: "/projects/" },
+  { label: "Budget", href: "/projects/" },
+  { label: "Property Type", href: "/projects/" },
+  { label: "Project Status", href: "/projects/" },
+  { label: "Resale", href: "/projects/" },
+  { label: "Location", href: "/projects/", new: true },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-[#005cb9] text-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#16305c] text-sm font-black text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-black text-[#005cb9]">
             {site.name.slice(0, 2).toUpperCase()}
           </span>
-          <span className="text-lg font-extrabold tracking-tight text-[#16305c]">
+          <span className="text-lg font-black tracking-tight text-white">
             {site.name}
-            <span className="text-[#249f62]">.com</span>
+            <span className="text-[#ffcc00]">.com</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
@@ -30,21 +32,22 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-600 transition hover:text-[#16305c]"
+              className="text-sm font-semibold text-white/90 transition hover:text-white"
             >
               {item.label}
+              {item.new ? <span className="ml-1 rounded bg-[#ff0000] px-1.5 py-0.5 text-[10px] font-bold text-white">NEW</span> : null}
             </Link>
           ))}
           <a
             href={site.phoneHref}
-            className="rounded-lg bg-[#249f62] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#1d8a52]"
+            className="rounded-lg bg-[#ffcc00] px-4 py-2 text-sm font-bold text-[#005cb9] transition hover:bg-[#ffdd33]"
           >
             {site.phoneDisplay}
           </a>
         </nav>
         <button
           type="button"
-          className="rounded-lg border border-slate-200 p-2 md:hidden"
+          className="rounded-lg border border-white/30 p-2 md:hidden"
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
         >
@@ -54,18 +57,18 @@ export function SiteHeader() {
         </button>
       </div>
       {open ? (
-        <nav className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
+        <nav className="border-t border-white/10 bg-[#004a94] px-4 py-3 md:hidden">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-semibold text-slate-700"
+              className="block py-2 text-sm font-semibold text-white/90"
             >
               {item.label}
             </Link>
           ))}
-          <a href={site.phoneHref} className="mt-2 block rounded-lg bg-[#249f62] px-4 py-2 text-center text-sm font-bold text-white">
+          <a href={site.phoneHref} className="mt-2 block rounded-lg bg-[#ffcc00] px-4 py-2 text-center text-sm font-bold text-[#005cb9]">
             Call {site.phoneDisplay}
           </a>
         </nav>
