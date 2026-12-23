@@ -19,7 +19,9 @@ IA-domains/
 │   ├── oberoirealitygurgaon/frontend/      # Oberoi Realty Gurgaon
 │   ├── elanjwmarriottresidence/frontend/   # Elan JW Marriott Residence
 │   ├── m3mbillionaireblock/frontend/       # M3M Billionaire Block
-│   └── signature/                          # Legacy signature variants + deploy scripts
+│   ├── signature1..signature5/             # Legacy static HTML signature sites
+│   ├── signature/                          # Deploy scripts + legacy signatureglobal copy
+│   └── (signatureglobal also lives at Domain/signatureglobal — the newer app)
 ├── packages/
 │   ├── frontend-core/                      # @investoravenue/frontend-core (recovered source)
 │   ├── frontend-runtime/                   # @investoravenue/frontend-runtime — STUB, source missing
