@@ -87,34 +87,42 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0b1f3a] text-white">
-        <div className="absolute inset-0 opacity-20" style={{ background: "radial-gradient(60rem 30rem at 80% -10%, #249f62 0%, transparent 60%), radial-gradient(40rem 30rem at -10% 110%, #16305c 0%, transparent 60%)" }} />
+      {/* Hero — 99acres style blue overlay */}
+      <section className="relative overflow-hidden bg-[#005cb9] text-white">
+        <div className="absolute inset-0 opacity-10" style={{ background: "radial-gradient(60rem 30rem at 80% -10%, #ffcc00 0%, transparent 60%), radial-gradient(40rem 30rem at -10% 110%, #16305c 0%, transparent 60%)" }} />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#4ade80]">{site.areaLabel} Property Experts</p>
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#ffcc00]">{site.areaLabel} Property Experts</p>
           <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">
-            Find your perfect property in <span className="text-[#4ade80]">{site.areaLabel}</span>
+            Find your perfect property in <span className="text-[#ffcc00]">{site.areaLabel}</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">{site.description}</p>
+          <p className="mt-4 max-w-2xl text-base text-white/90 sm:text-lg">{site.description}</p>
 
-          <form onSubmit={goSearch} className="mt-8 grid max-w-3xl gap-3 rounded-2xl bg-white p-3 text-slate-900 shadow-xl sm:grid-cols-[1fr_1fr_auto]">
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Project, builder or keyword"
-              className="rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-[#16305c]"
-            />
-            <select
-              value={locality}
-              onChange={(e) => setLocality(e.target.value)}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#16305c]"
-            >
-              <option value="">All localities</option>
-              {topLocalities.map(([l]) => <option key={l} value={l}>{l}</option>)}
-            </select>
-            <button type="submit" className="rounded-xl bg-[#249f62] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#1d8a52]">
-              Search
-            </button>
+          {/* Search bar overlay */}
+          <form onSubmit={goSearch} className="mt-8 rounded-2xl bg-white p-2 text-slate-900 shadow-xl sm:flex">
+            <div className="flex flex-1 gap-2 border-b border-slate-200 pb-2 sm:border-b-0 sm:pb-0 sm:border-r">
+              <span className="flex items-center gap-2 px-3 py-2 text-sm font-bold text-[#005cb9]">
+                {site.areaLabel}
+              </span>
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search City, Locality or Project..."
+                className="flex-1 rounded-lg border border-slate-200 px-4 py-2 text-sm outline-none focus:border-[#005cb9]"
+              />
+            </div>
+            <div className="mt-2 flex gap-2 sm:mt-0 sm:w-auto">
+              <select
+                value={locality}
+                onChange={(e) => setLocality(e.target.value)}
+                className="flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm outline-none focus:border-[#005cb9] sm:w-40"
+              >
+                <option value="">All localities</option>
+                {topLocalities.map(([l]) => <option key={l} value={l}>{l}</option>)}
+              </select>
+              <button type="submit" className="rounded-lg bg-[#ff0000] px-6 py-2.5 text-sm font-bold text-white transition hover:bg-[#cc0000]">
+                Search
+              </button>
+            </div>
           </form>
 
           {heroProjects.length ? (

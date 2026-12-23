@@ -34,10 +34,10 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
   const name = projectName(project);
   const img = projectImage(project);
   const href = `/projects/${encodeURIComponent(project.slug || "")}/`;
-  const waText = `Hi, I am interested in ${name} listed on ${site.name}. Please share more details.\n${site.url}${href}`;
+  const dev = project.developer_brand_name || project.developer_name || "Developer";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(22,48,92,0.08)] transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(22,48,92,0.16)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] transition hover:-translate-y-1 hover:shadow-[0_16px_32px_rgba(0,0,0,0.16)]">
       <Link href={href} className="relative block h-44 overflow-hidden bg-slate-100 sm:h-52" aria-label={`View ${name}`}>
         {img ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -53,38 +53,39 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
         {badges(project).length ? (
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {badges(project).map((b) => (
-              <span key={b} className="rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#16305c] shadow">
-                {b}
-              </span>
+              <span key={b} className="rounded-full bg-[#ff0000] px-2.5 py-1 text-[10px] font-bold text-white shadow">{b}</span>
             ))}
           </div>
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <Link href={href} className="block">
-          <h3 className="truncate text-[15px] font-extrabold text-[#16305c] transition hover:text-black">{name}</h3>
-          <p className="mt-0.5 truncate text-xs text-slate-500">{locationLine(project)}</p>
-          {project.developer_brand_name || project.developer_name ? (
-            <p className="mt-1 truncate text-[11px] font-medium text-slate-400">
-              by {project.developer_brand_name || project.developer_name}
-            </p>
+          <p className="mb-0.5 truncate text-[11px] font-bold text-[#999] uppercase">{dev}</p>
+          <h3 className="truncate text-[15px] font-extrabold text-[#005cb9] transition hover:text-[#004a94]">{name}</h3>
+          <p className="mt-0.5 truncate text-xs text-slate-500 flex items-center gap-1">
+            <span className="inline-block h-3 w-3 rounded-full bg-[#ff0000]"></span>
+            {locationLine(project)}
+          </p>
+          {project.configuration ? (
+            <p className="mt-1 truncate text-[11px] font-medium text-slate-400">{project.configuration}</p>
           ) : null}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>
-            <p className="text-[15px] font-bold text-black">{priceLine(project)}</p>
+            <p className="text-[15px] font-black text-[#ff0000]">{priceLine(project)}</p>
             {project.price_per_sqft ? (
               <p className="text-[11px] text-slate-400">₹{project.price_per_sqft}/sqft</p>
             ) : null}
           </div>
-          <a
-            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(waText)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-[#e9f7f0] px-3 py-2 text-[11px] font-bold text-[#249f62] transition hover:bg-green-100"
+          <Link
+            href={href}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff0000] text-white transition hover:bg-[#cc0000]"
+            aria-label="View details"
           >
-            WhatsApp
-          </a>
+            <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </Link>
         </div>
       </div>
     </article>
