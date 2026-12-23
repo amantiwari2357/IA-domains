@@ -20,8 +20,7 @@ IA-domains/
 │   ├── elanjwmarriottresidence/frontend/   # Elan JW Marriott Residence
 │   ├── m3mbillionaireblock/frontend/       # M3M Billionaire Block
 │   ├── signature1..signature5/             # Legacy static HTML signature sites
-│   ├── signature/                          # Deploy scripts + legacy signatureglobal copy
-│   └── (signatureglobal also lives at Domain/signatureglobal — the newer app)
+│   └── signature/                          # nginx/ec2 deploy scripts for signature sites
 ├── packages/
 │   ├── frontend-core/                      # @investoravenue/frontend-core (recovered source)
 │   ├── frontend-runtime/                   # @investoravenue/frontend-runtime — STUB, source missing
