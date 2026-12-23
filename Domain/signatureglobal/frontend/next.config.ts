@@ -18,6 +18,12 @@ const apiProtocol = (parsedApiUrl?.protocol.replace(":", "") || "https") as
 const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, "../../.."),
+  transpilePackages: [
+    "@investoravenue/frontend-core",
+    "@investoravenue/frontend-runtime",
+    "@investoravenue/theme-catalog",
+    "@investoravenue/theme-types",
+  ],
   typescript: { ignoreBuildErrors: true },
   skipTrailingSlashRedirect: true,
   turbopack: {

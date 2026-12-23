@@ -81,6 +81,7 @@ export type DesignTokens = {
     displayFont?: string;
     bodyFont?: string;
     fontFamilyDisplay?: string;
+    fontFamilyBody?: string;
     scale?: string;
     headingTracking?: string;
     bodyLeading?: string;
@@ -149,8 +150,11 @@ export type HeaderArchitecture = {
     [key: string]: unknown;
   };
   ctaButton?: {
+    enabled?: boolean;
     label?: string;
     href?: string;
+    action?: string;
+    variant?: string;
     [key: string]: unknown;
   };
   mobileNavigation?: string;

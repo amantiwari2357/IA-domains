@@ -1,0 +1,9 @@
+{
+  "name": "ia-domains",
+  "private": true,
+  "description": "Investors Avenue builder domain sites + shared packages (pnpm workspace)",
+  "scripts": {
+    "build:signatureglobal": "pnpm --filter signatureglobal-frontend build",
+    "dev:signatureglobal": "pnpm --filter signatureglobal-frontend dev"
+  }
+}
