@@ -26,46 +26,27 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 bg-white border-b border-gray-100 transition-all duration-300 ${scrolled ? 'shadow-lg' : ''}`}>
-      {/* Top Bar - blue gradient */}
-      <div className={`bg-gradient-to-r from-blue-600 to-blue-700 text-white text-xs py-1 transition-all duration-300 ${scrolled ? 'h-0 overflow-hidden opacity-0' : ''}`}>
-        <div className="mx-auto max-w-[1440px] px-4 flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <a href={`tel:${site.phoneHref.replace('tel:', '')}`} className="flex items-center gap-1 hover:text-blue-100 transition">
-              <span>📞</span>
-              <span>{site.phoneDisplay}</span>
-            </a>
-            <a href={`mailto:${site.email}`} className="flex items-center gap-1 hover:text-blue-100 transition">
-              <span>✉️</span>
-              <span>{site.email}</span>
-            </a>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-blue-100">📍 {site.areaLabel}</span>
-          </div>
-        </div>
-      </div>
-
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-transparent'}`}>
       {/* Main Header - compact on scroll */}
-      <div className={`bg-white transition-all duration-300 ${scrolled ? 'h-[60px]' : 'h-[80px]'}`}>
+      <div className={`transition-all duration-300 ${scrolled ? 'bg-white h-[60px]' : 'bg-transparent h-[80px]'}`}>
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-8 md:gap-12 md:px-6">
           <Link href="/" className="flex items-center gap-1 whitespace-nowrap group">
-            <b className={`text-blue-600 group-hover:text-blue-700 transition-all duration-300 ${scrolled ? 'text-[40px] leading-none font-extrabold tracking-[-4px]' : 'text-[50px] leading-none font-extrabold tracking-[-5px]'}`}>Gurgaon</b>
-            <span className={`font-serif ml-1 text-gray-800 transition-all duration-300 ${scrolled ? 'text-[22px]' : 'text-[26px]'}`}>
+            <b className={`group-hover:text-white/80 transition-all duration-300 ${scrolled ? 'text-blue-600 text-[40px] leading-none font-extrabold tracking-[-4px]' : 'text-white text-[50px] leading-none font-extrabold tracking-[-5px] drop-shadow-lg'}`}>Gurgaon</b>
+            <span className={`font-serif ml-1 transition-all duration-300 ${scrolled ? 'text-gray-800 text-[22px]' : 'text-white text-[26px] drop-shadow-md'}`}>
               Properties
-              <small className={`block tracking-[2px] leading-none text-gray-500 transition-all duration-300 ${scrolled ? 'text-[8px]' : 'text-[9px]'}`}>Rishton ki Shuruwat</small>
+              <small className={`block tracking-[2px] leading-none transition-all duration-300 ${scrolled ? 'text-gray-500 text-[8px]' : 'text-white/90 text-[9px] drop-shadow-sm'}`}>Rishton ki Shuruwat</small>
             </span>
           </Link>
-          <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap text-gray-700">
+          <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-blue-600 transition relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-blue-600 after:transition-all hover:after:w-full"
+                className={`${scrolled ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-white/80'} transition relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white after:transition-all hover:after:w-full drop-shadow-md`}
               >
                 {item.label}
                 {item.new && (
-                  <span className="absolute -top-[12px] -right-[10px] bg-blue-600 rounded-full text-[8px] px-1.5 py-0.5 text-white font-bold">
+                  <span className="absolute -top-[12px] -right-[10px] bg-orange-500 rounded-full text-[8px] px-1.5 py-0.5 text-white font-bold">
                     NEW
                   </span>
                 )}
@@ -73,61 +54,99 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="hidden items-center gap-4 md:flex whitespace-nowrap">
-            <Link href="/projects/" className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition">
+            <Link href="/projects/" className={`flex items-center gap-2 transition ${scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white/80'} drop-shadow-md`}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.35-4.35" />
               </svg>
               <span className="text-sm font-medium">Search</span>
             </Link>
-            <button className="bg-orange-500 text-white rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-orange-600 transition shadow-md">
+            <button className="bg-orange-500 text-white rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-orange-600 transition shadow-md flex items-center gap-2">
               Post Property
+              <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">FREE</span>
             </button>
+            <button className={`${scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white/80'} transition`} aria-label="Support">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                <path d="M21 19a2 2 0 0 1-2 2h-1l-7 4v-4H5a2 2 0 0 1-2-2z" />
+                <line x1="12" y1="2" x2="12" y2="3" />
+              </svg>
+            </button>
+            <div className="relative">
+              <button className={`${scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white/80'} transition`} aria-label="Account">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </button>
+              <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white"></span>
+            </div>
             <button
               type="button"
-              className="text-[28px] text-gray-600 hover:text-blue-600 transition"
+              className={`${scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white/80'} transition`}
               aria-label="Menu"
               onClick={() => setOpen((v) => !v)}
             >
-              ☰
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      {open ? (
-        <nav className="border-t border-gray-200 bg-white px-4 py-4 md:hidden shadow-lg">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="block py-3 text-sm font-semibold text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg px-3 transition"
-            >
-              {item.label}
-              {item.new && (
-                <span className="ml-2 bg-blue-600 rounded-full text-[8px] px-2 py-0.5 text-white font-bold">
-                  NEW
-                </span>
-              )}
-            </Link>
-          ))}
-          <Link href="/projects/" className="mt-2 flex items-center gap-2 py-3 text-sm font-semibold text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg px-3 transition">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-            Search
-          </Link>
-          <button className="mt-4 w-full bg-orange-500 text-white rounded-lg px-4 py-2 text-center text-sm font-semibold">
-            Post Property
-          </button>
-          <a href={site.phoneHref} className="mt-4 block bg-gray-100 text-gray-800 rounded-lg px-4 py-3 text-center text-sm font-semibold hover:bg-gray-200 transition">
-            📞 Call {site.phoneDisplay}
-          </a>
-        </nav>
-      ) : null}
+      {/* Sidebar Menu */}
+      {open && (
+        <>
+          <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setOpen(false)}></div>
+          <nav className="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-50 transform transition-transform duration-300">
+            <div className="p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between">
+                <h2 className="text-xl font-bold text-gray-800">Menu</h2>
+                <button
+                  onClick={() => setOpen(false)}
+                  className="text-gray-500 hover:text-gray-700 transition"
+                >
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div className="p-6 overflow-y-auto h-full">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-3 text-sm font-semibold text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg px-3 transition mb-2"
+                >
+                  {item.label}
+                  {item.new && (
+                    <span className="ml-2 bg-blue-600 rounded-full text-[8px] px-2 py-0.5 text-white font-bold">
+                      NEW
+                    </span>
+                  )}
+                </Link>
+              ))}
+              <Link href="/projects/" className="flex items-center gap-2 py-3 text-sm font-semibold text-gray-700 hover:text-blue-600 hover:bg-gray-50 rounded-lg px-3 transition mb-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+                Search
+              </Link>
+              <button className="mt-4 w-full bg-orange-500 text-white rounded-lg px-4 py-2 text-center text-sm font-semibold flex items-center justify-center gap-2">
+                Post Property
+                <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">FREE</span>
+              </button>
+              <a href={site.phoneHref} className="mt-4 block bg-gray-100 text-gray-800 rounded-lg px-4 py-3 text-center text-sm font-semibold hover:bg-gray-200 transition">
+                📞 Call {site.phoneDisplay}
+              </a>
+            </div>
+          </nav>
+        </>
+      )}
     </header>
   );
 }
