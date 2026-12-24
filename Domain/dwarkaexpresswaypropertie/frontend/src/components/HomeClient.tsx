@@ -111,7 +111,7 @@ export function HomeClient() {
       </section>
 
       {/* Search Panel - 99acres style */}
-      <div className="w-full max-w-[1440px] mx-auto -mt-[80px] relative px-4 z-10">
+      <div className="w-full max-w-[900px] mx-auto -mt-[80px] relative px-4 z-10">
         <section className="bg-white rounded-[20px] border border-gray-200 shadow-[0_30px_60px_rgba(0,0,0,0.12)] overflow-hidden" aria-label="Find properties">
           {/* Tabs - 99acres style with blue underline */}
           <div className="flex items-center justify-between p-0 gap-2 overflow-x-auto whitespace-nowrap border-b border-gray-200 px-6 py-4 scrollbar-hide">
@@ -182,7 +182,7 @@ export function HomeClient() {
 
       {/* Featured Banner - Same width as search */}
       <div className="mt-6 px-4">
-        <div className="max-w-[1440px] mx-auto rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer">
+        <div className="max-w-[900px] mx-auto rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer">
           <img
             src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
             alt="Featured Projects"
