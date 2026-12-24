@@ -21,7 +21,7 @@ export function SiteHeader() {
         <Link href="/" className="flex items-center gap-1 whitespace-nowrap">
           <b className="text-[55px] leading-none font-extrabold tracking-[-6px] text-[#b4e3e5]">Dwarka</b>
           <span className="font-serif text-[29px] ml-1">
-            Expressway
+            Expressway Properties
             <small className="block text-[10px] tracking-[2px] leading-none">Rishton ki Shuruwat</small>
           </span>
           <span className="text-[25px] ml-2.5 mb-3">⌄</span>

@@ -19,9 +19,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 bg-[#06347e] border-t-[8px] border-[#b4e3e5] text-white h-[76px]">
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-9 md:gap-9 md:px-4">
         <Link href="/" className="flex items-center gap-1 whitespace-nowrap">
-          <b className="text-[55px] leading-none font-extrabold tracking-[-6px]">100</b>
+          <b className="text-[55px] leading-none font-extrabold tracking-[-6px] text-[#b4e3e5]">Gurgaon</b>
           <span className="font-serif text-[29px] ml-1">
-            {site.name.replace(/propertie/gi, '')}
+            Properties
             <small className="block text-[10px] tracking-[2px] leading-none">Rishton ki Shuruwat</small>
           </span>
           <span className="text-[25px] ml-2.5 mb-3">⌄</span>
