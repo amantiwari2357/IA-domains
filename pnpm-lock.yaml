@@ -10,6 +10,9 @@ importers:
 
   Domain/dwarkaexpresswaypropertie/frontend:
     dependencies:
+      lucide-react:
+        specifier: ^0.468.0
+        version: 0.468.0(react@19.2.3)
       next:
         specifier: ^16.2.6
         version: 16.5.3(@babel/core@7.29.21)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -190,6 +193,9 @@ importers:
 
   Domain/gurgaonpropertie/frontend:
     dependencies:
+      lucide-react:
+        specifier: ^0.468.0
+        version: 0.468.0(react@19.2.3)
       next:
         specifier: ^16.2.6
         version: 16.5.3(@babel/core@7.29.21)(@types/node@20.19.43)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -2799,6 +2805,11 @@ packages:
     peerDependencies:
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
+  lucide-react@0.468.0:
+    resolution: {integrity: sha512-6koYRhnM2N0GGZIdXzSeiNwguv1gt/FAjZOiPl76roBi3xKEXa4WmfpxgQwTTL4KipXjefrnf3oV4IsYhi4JFA==}
+    peerDependencies:
+      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0-rc
+
   magic-string@1.5.3:
     resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
 
@@ -5362,6 +5373,10 @@ snapshots:
       yallist: 4.0.0
 
   lucide-react@0.400.0(react@19.2.3):
+    dependencies:
+      react: 19.2.3
+
+  lucide-react@0.468.0(react@19.2.3):
     dependencies:
       react: 19.2.3
 

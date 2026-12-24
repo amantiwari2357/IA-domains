@@ -7,6 +7,7 @@ import { fetchSearchClient, fetchFeaturedProjects, type ProjectListItem } from "
 import { site } from "@/lib/site";
 import { ProjectCard } from "./ProjectCard";
 import { EnquiryForm } from "./EnquiryForm";
+import { Search, MapPin, Mic, X, ChevronDown, Home, Building2, Star, Briefcase, HomeIcon, LandPlot, TreePine } from "lucide-react";
 
 function useProjects(params: Parameters<typeof fetchSearchClient>[0], enabled = true) {
   const [items, setItems] = useState<ProjectListItem[]>([]);
@@ -31,6 +32,19 @@ export function HomeClient() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [locality, setLocality] = useState("");
+  const [activeTab, setActiveTab] = useState(0);
+
+  const tabs = [
+    { label: "Cities", icon: MapPin },
+    { label: "Apartments", icon: Building2 },
+    { label: "Branded", icon: Star },
+    { label: "Luxury", icon: HomeIcon },
+    { label: "Commercial", icon: Briefcase },
+    { label: "Rental", icon: Home },
+    { label: "Villas", icon: HomeIcon },
+    { label: "Plots / Land", icon: LandPlot },
+    { label: "Farmhouses", icon: TreePine },
+  ];
 
   const featured = useProjects({ per_page: 8 });
   const trending = useProjects({ sorting: "trending", per_page: 8 });
@@ -87,47 +101,89 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero — 100acres style */}
-      <section className="bg-gray-100 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
+      {/* Hero — Enhanced with gradient overlay */}
+      <section className="relative bg-gray-100 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
         <img
           src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
           alt={`${site.areaLabel} Properties`}
           className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px]"
         />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06347e]/70 to-[#06347e]/30"></div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="text-center text-white px-4">
+            <h1 className="text-3xl md:text-5xl font-black mb-2 drop-shadow-lg">
+              Find Your Dream Property in {site.areaLabel}
+            </h1>
+            <p className="text-sm md:text-lg font-medium drop-shadow-md">
+              Verified listings · Trusted builders · Best prices
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* Search Panel */}
-      <div className="w-full max-w-[864px] mx-auto -mt-[69px] relative px-4">
-        <section className="bg-white rounded-[16px] border border-gray-200 shadow-[0_25px_50px_rgba(0,0,0,0.08)] overflow-hidden" aria-label="Find properties">
-          <div className="flex items-center justify-between p-0 gap-6 overflow-auto whitespace-nowrap border-b border-gray-200 px-8">
-            {['Cities', 'Apartments', 'Branded', 'Luxury', 'Commercial', 'Rental', 'Villas', 'Plots / Land', 'Farmhouses'].map((tab, i) => (
-              <span key={tab} className={`text-[13px] cursor-pointer py-4 ${i === 0 ? 'text-[#06347e] font-bold border-b-2 border-[#06347e]' : 'text-gray-500'}`}>
-                {tab}
-              </span>
-            ))}
+      {/* Search Panel - Enhanced with icons */}
+      <div className="w-full max-w-[900px] mx-auto -mt-[80px] relative px-4 z-10">
+        <section className="bg-white rounded-[20px] border border-gray-200 shadow-[0_30px_60px_rgba(0,0,0,0.12)] overflow-hidden" aria-label="Find properties">
+          {/* Tabs with icons */}
+          <div className="flex items-center justify-between p-0 gap-2 overflow-x-auto whitespace-nowrap border-b border-gray-200 px-6 py-4 scrollbar-hide">
+            {tabs.map((tab, i) => {
+              const Icon = tab.icon;
+              return (
+                <button
+                  key={tab.label}
+                  onClick={() => setActiveTab(i)}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
+                    activeTab === i
+                      ? 'bg-[#06347e] text-white shadow-md'
+                      : 'text-gray-600 hover:bg-gray-100'
+                  }`}
+                >
+                  <Icon size={16} />
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
-          <form onSubmit={goSearch} className="p-3 flex gap-2">
-            <div className="flex flex-1 gap-2 items-center p-2 bg-gray-50 rounded">
-              <span className="text-xl">♧</span>
+          <form onSubmit={goSearch} className="p-4 flex gap-3 flex-col sm:flex-row">
+            <div className="flex flex-1 gap-3 items-center p-3 bg-gray-50 rounded-xl border-2 border-transparent focus-within:border-[#06347e] transition-all">
+              <MapPin className="text-gray-400" size={20} />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search City, Locality or Project…"
-                className="flex-1 bg-transparent outline-none text-sm"
+                className="flex-1 bg-transparent outline-none text-sm placeholder-gray-400"
               />
-              <button type="button" className="text-xl">♩</button>
-              <button type="submit" className="bg-[#06347e] text-white rounded-full w-9 h-9 flex items-center justify-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="10" cy="10" r="7" />
-                  <path d="m15 15 6 6" />
-                </svg>
+              {q && (
+                <button
+                  type="button"
+                  onClick={() => setQ("")}
+                  className="text-gray-400 hover:text-gray-600 transition"
+                >
+                  <X size={18} />
+                </button>
+              )}
+              <button type="button" className="text-gray-400 hover:text-[#06347e] transition">
+                <Mic size={20} />
+              </button>
+              <button
+                type="submit"
+                className="bg-[#06347e] text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-[#052a65] transition shadow-md"
+              >
+                <Search size={20} />
               </button>
             </div>
-            <div className="flex items-center gap-2 text-sm text-gray-500">
-              <small>{site.areaLabel}</small>
-              <span>📍</span>
-              <small>Map</small>
+            <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-xl border border-gray-200">
+              <MapPin className="text-[#06347e]" size={18} />
+              <span className="text-sm font-semibold text-gray-700">{site.areaLabel}</span>
+              <ChevronDown className="text-gray-400" size={16} />
             </div>
+            <button
+              type="button"
+              className="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-[#06347e] hover:text-[#06347e] transition font-semibold text-sm whitespace-nowrap"
+            >
+              <MapPin size={18} />
+              <span>Map View</span>
+            </button>
           </form>
         </section>
       </div>
