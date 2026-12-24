@@ -53,7 +53,7 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
         {badges(project).length ? (
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {badges(project).map((b) => (
-              <span key={b} className="rounded-full bg-gray-700 px-2.5 py-1 text-[10px] font-bold text-white shadow">{b}</span>
+              <span key={b} className="rounded-full bg-orange-500 px-2.5 py-1 text-[10px] font-bold text-white shadow">{b}</span>
             ))}
           </div>
         ) : null}
@@ -79,7 +79,7 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
           </div>
           <Link
             href={href}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-700 text-white transition hover:bg-gray-600"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-white transition hover:bg-orange-600"
             aria-label="View details"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">

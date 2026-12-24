@@ -101,35 +101,13 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero — 99acres style with orange gradient */}
-      <section className="relative bg-gradient-to-r from-orange-500 to-orange-600 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
+      {/* Hero — Just image */}
+      <section className="relative bg-gray-100 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
         <img
           src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
           alt={`${site.areaLabel} Properties`}
-          className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px] opacity-40"
+          className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-orange-600/90 via-orange-500/70 to-transparent"></div>
-        <div className="absolute inset-0 flex items-center px-8 md:px-16">
-          <div className="text-white max-w-2xl">
-            <h1 className="text-4xl md:text-6xl font-black mb-2 tracking-tight">
-              {site.name}
-            </h1>
-            <p className="text-lg md:text-2xl font-light mb-4 opacity-95">
-              Premium Properties in {site.areaLabel}
-            </p>
-            <div className="flex items-center gap-3 text-sm md:text-base font-medium opacity-90">
-              <span>Verified Listings</span>
-              <span className="text-orange-200">·</span>
-              <span>Trusted Builders</span>
-              <span className="text-orange-200">·</span>
-              <span>Best Prices</span>
-            </div>
-          </div>
-          <div className="ml-auto text-white text-right hidden md:block">
-            <p className="text-sm font-medium opacity-80">JOINT VENTURE PARTNER</p>
-            <p className="text-lg font-bold">Investors Avenue</p>
-          </div>
-        </div>
       </section>
 
       {/* Search Panel - 99acres style */}
@@ -210,10 +188,10 @@ export function HomeClient() {
             alt="Featured Projects"
             className="w-full h-[100px] md:h-[120px] object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#06347e]/80 to-transparent flex items-center px-6 md:px-10">
+          <div className="absolute inset-0 bg-gradient-to-r from-orange-600/80 to-transparent flex items-center px-6 md:px-10">
             <div className="text-white">
               <div className="flex items-center gap-2 mb-1">
-                <span className="bg-[#d71318] text-[10px] font-bold px-2 py-1 rounded-full">FEATURED</span>
+                <span className="bg-orange-500 text-[10px] font-bold px-2 py-1 rounded-full">FEATURED</span>
                 <span className="text-xs font-medium opacity-90">Limited Time Offer</span>
               </div>
               <h3 className="text-lg md:text-2xl font-black">
@@ -223,7 +201,7 @@ export function HomeClient() {
                 Get exclusive deals on top-rated properties
               </p>
             </div>
-            <button className="ml-auto bg-white text-[#06347e] px-5 py-2 rounded-full font-bold text-sm hover:bg-gray-100 transition shadow-md">
+            <button className="ml-auto bg-white text-orange-600 px-5 py-2 rounded-full font-bold text-sm hover:bg-gray-100 transition shadow-md">
               Explore Now →
             </button>
           </div>
@@ -236,7 +214,7 @@ export function HomeClient() {
           <h1 className="text-[38px] font-extrabold tracking-[-1px] text-gray-800">
             <span className="text-gray-600">{site.name.toUpperCase()}</span> RECOMMENDED
           </h1>
-          <div className="red-line h-1 w-16 bg-[#d71318] mt-2"></div>
+          <div className="red-line h-1 w-16 bg-orange-500 mt-2"></div>
           <p className="mt-2 text-gray-600">Discover premium properties handpicked for luxury living and exceptional investment returns</p>
         </div>
         <div className="recommended-grid max-w-[1440px] mx-auto px-4 mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -253,7 +231,7 @@ export function HomeClient() {
                 <div className="p-4 border border-t-0 border-gray-200 rounded-b-lg">
                   <p className="text-sm font-bold text-[#06347e]">{p.project_name || p.title}</p>
                   <p className="text-xs text-gray-500 mt-1">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
-                  <p className="text-lg font-bold text-[#d71318] mt-2">{p.price_range || p.asking_price || "View details"}</p>
+                  <p className="text-lg font-bold text-orange-600 mt-2">{p.price_range || p.asking_price || "View details"}</p>
                 </div>
               </article>
             ))
@@ -282,7 +260,7 @@ export function HomeClient() {
                   <div className="trend-content p-4 border border-t-0 border-gray-200 rounded-b-lg">
                     <p className="text-sm font-bold text-[#06347e]">{p.project_name || p.title}</p>
                     <p className="text-xs text-gray-500 mt-1">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
-                    <p className="text-lg font-bold text-[#d71318] mt-2">{p.price_range || p.asking_price || "View details"}</p>
+                    <p className="text-lg font-bold text-orange-600 mt-2">{p.price_range || p.asking_price || "View details"}</p>
                   </div>
                 </article>
               ))
