@@ -188,13 +188,32 @@ export function HomeClient() {
         </section>
       </div>
 
-      {/* Featured Banner */}
-      <div className="mt-5">
-        <img
-          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
-          alt="Featured Projects"
-          className="w-full min-h-[76px] object-cover"
-        />
+      {/* Featured Banner - Enhanced */}
+      <div className="mt-6 px-4">
+        <div className="max-w-[1440px] mx-auto rounded-2xl overflow-hidden shadow-lg relative group cursor-pointer">
+          <img
+            src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
+            alt="Featured Projects"
+            className="w-full h-[100px] md:h-[120px] object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06347e]/80 to-transparent flex items-center px-6 md:px-10">
+            <div className="text-white">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="bg-[#d71318] text-[10px] font-bold px-2 py-1 rounded-full">FEATURED</span>
+                <span className="text-xs font-medium opacity-90">Limited Time Offer</span>
+              </div>
+              <h3 className="text-lg md:text-2xl font-black">
+                Premium Projects in {site.areaLabel}
+              </h3>
+              <p className="text-xs md:text-sm font-medium opacity-90 mt-1">
+                Get exclusive deals on top-rated properties
+              </p>
+            </div>
+            <button className="ml-auto bg-white text-[#06347e] px-5 py-2 rounded-full font-bold text-sm hover:bg-gray-100 transition shadow-md">
+              Explore Now →
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Recommended */}
