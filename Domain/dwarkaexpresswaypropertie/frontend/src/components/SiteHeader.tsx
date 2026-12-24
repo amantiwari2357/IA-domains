@@ -5,17 +5,18 @@ import { useState, useEffect } from "react";
 import { site, siteUrl } from "@/lib/site";
 
 const nav = [
-  { label: "Cities", href: "/projects/" },
-  { label: "Budget", href: "/projects/" },
-  { label: "Property Type", href: "/projects/" },
-  { label: "Project Status", href: "/projects/" },
-  { label: "Resale", href: "/projects/" },
-  { label: "Location", href: "/projects/", new: true },
+  { label: "Cities", href: "/projects/", dropdown: ["Gurgaon", "Delhi NCR", "Mumbai", "Bangalore"] },
+  { label: "Budget", href: "/projects/", dropdown: ["Under ₹50L", "₹50L - ₹1Cr", "₹1Cr - ₹2Cr", "Above ₹2Cr"] },
+  { label: "Property Type", href: "/projects/", dropdown: ["Apartments", "Villas", "Plots", "Commercial"] },
+  { label: "Project Status", href: "/projects/", dropdown: ["New Launch", "Under Construction", "Ready to Move"] },
+  { label: "Resale", href: "/projects/", dropdown: ["Resale Properties", "Pre-owned"] },
+  { label: "Location", href: "/projects/", new: true, dropdown: ["Dwarka Expressway", "Golf Course Rd", "Sector 49", "MG Road"] },
 ];
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hoveredNav, setHoveredNav] = useState<number | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,19 +39,43 @@ export function SiteHeader() {
             </span>
           </Link>
           <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap">
-            {nav.map((item) => (
-              <Link
+            {nav.map((item, index) => (
+              <div
                 key={item.href}
-                href={item.href}
-                className={`${scrolled ? 'text-gray-700 hover:text-blue-600' : 'text-white hover:text-white/80'} transition relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white after:transition-all hover:after:w-full drop-shadow-md`}
+                className="relative"
+                onMouseEnter={() => setHoveredNav(index)}
+                onMouseLeave={() => setHoveredNav(null)}
               >
-                {item.label}
-                {item.new && (
-                  <span className="absolute -top-[12px] -right-[10px] bg-orange-500 rounded-full text-[8px] px-1.5 py-0.5 text-white font-bold">
-                    NEW
-                  </span>
+                <Link
+                  href={item.href}
+                  className={`${scrolled ? 'text-gray-900 hover:text-blue-600' : 'text-white hover:text-white/80'} transition relative py-2 flex items-center gap-1 drop-shadow-md`}
+                >
+                  {item.label}
+                  {item.dropdown && (
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  )}
+                  {item.new && (
+                    <span className="absolute -top-[12px] -right-[10px] bg-orange-500 rounded-full text-[8px] px-1.5 py-0.5 text-white font-bold">
+                      NEW
+                    </span>
+                  )}
+                </Link>
+                {item.dropdown && hoveredNav === index && (
+                  <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-xl py-2 z-50">
+                    {item.dropdown.map((subItem) => (
+                      <Link
+                        key={subItem}
+                        href={item.href}
+                        className="block px-4 py-2 text-sm text-gray-900 hover:bg-gray-100 transition"
+                      >
+                        {subItem}
+                      </Link>
+                    ))}
+                  </div>
                 )}
-              </Link>
+              </div>
             ))}
           </nav>
           <div className="hidden items-center gap-4 md:flex whitespace-nowrap">
