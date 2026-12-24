@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { site, siteUrl } from "@/lib/site";
 
 const nav = [
@@ -15,10 +15,20 @@ const nav = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-lg border-b border-gray-100">
-      {/* Top Bar */}
-      <div className="bg-[#06347e] text-white text-xs py-1">
+    <header className={`sticky top-0 z-50 bg-white border-b border-gray-100 transition-all duration-300 ${scrolled ? 'shadow-lg' : ''}`}>
+      {/* Top Bar - hides on scroll */}
+      <div className={`bg-[#06347e] text-white text-xs py-1 transition-all duration-300 ${scrolled ? 'h-0 overflow-hidden opacity-0' : ''}`}>
         <div className="mx-auto max-w-[1440px] px-4 flex justify-between items-center">
           <div className="flex items-center gap-4">
             <a href={`tel:${site.phoneHref.replace('tel:', '')}`} className="flex items-center gap-1 hover:text-gray-200 transition">
@@ -36,14 +46,14 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Main Header */}
-      <div className="bg-white h-[80px]">
+      {/* Main Header - compact on scroll */}
+      <div className={`bg-white transition-all duration-300 ${scrolled ? 'h-[60px]' : 'h-[80px]'}`}>
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-8 md:gap-12 md:px-6">
           <Link href="/" className="flex items-center gap-1 whitespace-nowrap group">
-            <b className="text-[50px] leading-none font-extrabold tracking-[-5px] text-[#06347e] group-hover:text-[#06347e]/80 transition">Dwarka</b>
-            <span className="font-serif text-[26px] ml-1 text-gray-800">
+            <b className={`text-[#06347e] group-hover:text-[#06347e]/80 transition-all duration-300 ${scrolled ? 'text-[40px] leading-none font-extrabold tracking-[-4px]' : 'text-[50px] leading-none font-extrabold tracking-[-5px]'}`}>Dwarka</b>
+            <span className={`font-serif ml-1 text-gray-800 transition-all duration-300 ${scrolled ? 'text-[22px]' : 'text-[26px]'}`}>
               Expressway Properties
-              <small className="block text-[9px] tracking-[2px] leading-none text-gray-500">Rishton ki Shuruwat</small>
+              <small className={`block tracking-[2px] leading-none text-gray-500 transition-all duration-300 ${scrolled ? 'text-[8px]' : 'text-[9px]'}`}>Rishton ki Shuruwat</small>
             </span>
           </Link>
           <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap text-gray-700">
