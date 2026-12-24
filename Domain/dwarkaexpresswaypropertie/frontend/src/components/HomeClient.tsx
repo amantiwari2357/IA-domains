@@ -88,7 +88,7 @@ export function HomeClient() {
   return (
     <>
       {/* Hero — 100acres style */}
-      <section className="bg-[#083c87] overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
+      <section className="bg-gray-100 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
         <img
           src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
           alt={`${site.areaLabel} Properties`}
@@ -98,8 +98,8 @@ export function HomeClient() {
 
       {/* Search Panel */}
       <div className="w-full max-w-[864px] mx-auto -mt-[69px] relative px-4">
-        <section className="bg-white rounded-[16px] border border-[#f0f0f0] shadow-[0_25px_50px_rgba(0,0,0,0.02)] overflow-hidden" aria-label="Find properties">
-          <div className="flex items-center justify-between p-0 gap-6 overflow-auto whitespace-nowrap border-b border-[#f7f7f7] px-8">
+        <section className="bg-white rounded-[16px] border border-gray-200 shadow-[0_25px_50px_rgba(0,0,0,0.08)] overflow-hidden" aria-label="Find properties">
+          <div className="flex items-center justify-between p-0 gap-6 overflow-auto whitespace-nowrap border-b border-gray-200 px-8">
             {['Cities', 'Apartments', 'Branded', 'Luxury', 'Commercial', 'Rental', 'Villas', 'Plots / Land', 'Farmhouses'].map((tab, i) => (
               <span key={tab} className={`text-[13px] cursor-pointer py-4 ${i === 0 ? 'text-[#06347e] font-bold border-b-2 border-[#06347e]' : 'text-gray-500'}`}>
                 {tab}
@@ -144,8 +144,8 @@ export function HomeClient() {
       {/* Recommended */}
       <section id="recommended" className="recommended section-container py-14">
         <div className="section-heading max-w-[1440px] mx-auto px-4">
-          <h1 className="text-[38px] font-extrabold tracking-[-1px]">
-            <span className="text-[#06347e]">{site.name.toUpperCase()}</span> RECOMMENDED
+          <h1 className="text-[38px] font-extrabold tracking-[-1px] text-gray-800">
+            <span className="text-gray-600">{site.name.toUpperCase()}</span> RECOMMENDED
           </h1>
           <div className="red-line h-1 w-16 bg-[#d71318] mt-2"></div>
           <p className="mt-2 text-gray-600">Discover premium properties handpicked for luxury living and exceptional investment returns</p>
@@ -176,8 +176,8 @@ export function HomeClient() {
       <section id="trending" className="trending section-container py-14">
         <div className="trending-main max-w-[1440px] mx-auto px-4">
           <div className="trending-heading flex items-end justify-between mb-8">
-            <h2 className="text-[28px] font-extrabold text-[#06347e]">TRENDING PROJECTS IN {site.areaLabel.toUpperCase()}</h2>
-            <a href="/projects/" className="text-[#06347e] font-bold hover:underline">View All</a>
+            <h2 className="text-[28px] font-extrabold text-gray-800">TRENDING PROJECTS IN {site.areaLabel.toUpperCase()}</h2>
+            <a href="/projects/" className="text-gray-800 font-bold hover:underline">View All</a>
           </div>
           <div className="trending-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {trending.loading ? (

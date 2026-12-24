@@ -53,17 +53,17 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
         {badges(project).length ? (
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {badges(project).map((b) => (
-              <span key={b} className="rounded-full bg-[#ff0000] px-2.5 py-1 text-[10px] font-bold text-white shadow">{b}</span>
+              <span key={b} className="rounded-full bg-gray-700 px-2.5 py-1 text-[10px] font-bold text-white shadow">{b}</span>
             ))}
           </div>
         ) : null}
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <Link href={href} className="block">
-          <p className="mb-0.5 truncate text-[11px] font-bold text-[#999] uppercase">{dev}</p>
-          <h3 className="truncate text-[15px] font-extrabold text-[#005cb9] transition hover:text-[#004a94]">{name}</h3>
+          <p className="mb-0.5 truncate text-[11px] font-bold text-gray-500 uppercase">{dev}</p>
+          <h3 className="truncate text-[15px] font-extrabold text-gray-800 transition hover:text-gray-600">{name}</h3>
           <p className="mt-0.5 truncate text-xs text-slate-500 flex items-center gap-1">
-            <span className="inline-block h-3 w-3 rounded-full bg-[#ff0000]"></span>
+            <span className="inline-block h-3 w-3 rounded-full bg-gray-400"></span>
             {locationLine(project)}
           </p>
           {project.configuration ? (
@@ -72,14 +72,14 @@ export function ProjectCard({ project, priority = false }: { project: ProjectLis
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div>
-            <p className="text-[15px] font-black text-[#ff0000]">{priceLine(project)}</p>
+            <p className="text-[15px] font-black text-gray-800">{priceLine(project)}</p>
             {project.price_per_sqft ? (
               <p className="text-[11px] text-slate-400">₹{project.price_per_sqft}/sqft</p>
             ) : null}
           </div>
           <Link
             href={href}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ff0000] text-white transition hover:bg-[#cc0000]"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-700 text-white transition hover:bg-gray-600"
             aria-label="View details"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
