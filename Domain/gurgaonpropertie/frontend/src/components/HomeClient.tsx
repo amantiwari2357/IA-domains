@@ -7,7 +7,7 @@ import { fetchSearchClient, fetchFeaturedProjects, type ProjectListItem } from "
 import { site } from "@/lib/site";
 import { ProjectCard } from "./ProjectCard";
 import { EnquiryForm } from "./EnquiryForm";
-import { Search, MapPin, Mic, X, ChevronDown, Home, Building2, Star, Briefcase, HomeIcon, LandPlot, TreePine } from "lucide-react";
+import { Search, MapPin, Mic, X, ChevronDown } from "lucide-react";
 
 function useProjects(params: Parameters<typeof fetchSearchClient>[0], enabled = true) {
   const [items, setItems] = useState<ProjectListItem[]>([]);
@@ -32,19 +32,9 @@ export function HomeClient() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [locality, setLocality] = useState("");
-  const [activeTab, setActiveTab] = useState(0);
+  const [activeNav, setActiveNav] = useState("Buy");
 
-  const tabs = [
-    { label: "Cities", icon: MapPin },
-    { label: "Apartments", icon: Building2 },
-    { label: "Branded", icon: Star },
-    { label: "Luxury", icon: HomeIcon },
-    { label: "Commercial", icon: Briefcase },
-    { label: "Rental", icon: Home },
-    { label: "Villas", icon: HomeIcon },
-    { label: "Plots / Land", icon: LandPlot },
-    { label: "Farmhouses", icon: TreePine },
-  ];
+  const navItems = ["Buy", "Rent", "New Launch", "Commercial", "Plots/Land", "Projects"];
 
   const featured = useProjects({ per_page: 8 });
   const trending = useProjects({ sorting: "trending", per_page: 8 });
@@ -112,33 +102,36 @@ export function HomeClient() {
 
       {/* Search Panel - 99acres style */}
       <div className="w-full max-w-[900px] mx-auto -mt-[80px] relative px-4 z-10">
-        <section className="bg-white rounded-[20px] border border-gray-200 shadow-[0_30px_60px_rgba(0,0,0,0.12)] overflow-hidden" aria-label="Find properties">
-          {/* Tabs - 99acres style with blue underline */}
-          <div className="flex items-center justify-between p-0 gap-2 overflow-x-auto whitespace-nowrap border-b border-gray-200 px-6 py-4 scrollbar-hide">
-            {tabs.map((tab, i) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.label}
-                  onClick={() => setActiveTab(i)}
-                  className={`flex items-center gap-2 px-4 py-2 text-[13px] font-semibold transition-all relative ${
-                    activeTab === i
-                      ? 'text-gray-900'
-                      : 'text-gray-600 hover:text-gray-900'
-                  }`}
-                >
-                  <Icon size={16} />
-                  {tab.label}
-                  {activeTab === i && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></span>
-                  )}
-                </button>
-              );
-            })}
+        <section className="bg-white rounded-[8px] border border-gray-200 shadow-[0_30px_60px_rgba(0,0,0,0.12)] overflow-hidden" aria-label="Find properties">
+          {/* Navigation Tabs */}
+          <div className="flex items-center gap-6 px-6 py-3 border-b border-gray-200">
+            {navItems.map((item) => (
+              <button
+                key={item}
+                onClick={() => setActiveNav(item)}
+                className={`text-sm font-semibold transition relative py-2 ${
+                  activeNav === item
+                    ? 'text-gray-900'
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                {item}
+                {activeNav === item && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></span>
+                )}
+              </button>
+            ))}
+            <button className="ml-auto bg-orange-500 text-white rounded-[6px] px-3 py-1.5 text-xs font-semibold flex items-center gap-1">
+              Post Property
+              <span className="bg-green-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded">FREE</span>
+            </button>
           </div>
-          <form onSubmit={goSearch} className="p-4 flex gap-3 flex-col sm:flex-row">
-            <div className="flex flex-1 gap-3 items-center p-3 bg-gray-50 rounded-xl border-2 border-transparent focus-within:border-blue-600 transition-all">
-              <MapPin className="text-gray-400" size={20} />
+          <form onSubmit={goSearch} className="p-4 flex gap-3 items-center">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-gray-50 rounded border border-gray-300 min-w-[160px]">
+              <span className="text-sm font-semibold text-gray-700">All Residential</span>
+              <ChevronDown className="text-gray-400" size={16} />
+            </div>
+            <div className="flex flex-1 gap-2 items-center px-4 py-2.5 bg-gray-50 rounded border border-gray-300">
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
@@ -151,30 +144,21 @@ export function HomeClient() {
                   onClick={() => setQ("")}
                   className="text-gray-400 hover:text-gray-600 transition"
                 >
-                  <X size={18} />
+                  <X size={16} />
                 </button>
               )}
-              <button type="button" className="text-gray-400 hover:text-blue-600 transition">
-                <Mic size={20} />
-              </button>
-              <button
-                type="submit"
-                className="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-blue-700 transition shadow-md"
-              >
-                <Search size={20} />
-              </button>
             </div>
-            <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-xl border border-gray-200">
-              <MapPin className="text-blue-600" size={18} />
-              <span className="text-sm font-semibold text-gray-900">{site.areaLabel}</span>
-              <ChevronDown className="text-gray-400" size={16} />
-            </div>
+            <button type="button" className="text-gray-400 hover:text-blue-600 transition p-2">
+              <MapPin size={20} />
+            </button>
+            <button type="button" className="text-gray-400 hover:text-blue-600 transition p-2">
+              <Mic size={20} />
+            </button>
             <button
-              type="button"
-              className="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition font-semibold text-sm whitespace-nowrap text-gray-700"
+              type="submit"
+              className="bg-blue-600 text-white rounded px-6 py-2.5 text-sm font-semibold hover:bg-blue-700 transition"
             >
-              <MapPin size={18} />
-              <span>Map View</span>
+              Search
             </button>
           </form>
         </section>

@@ -29,13 +29,13 @@ export function SiteHeader() {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-transparent'}`}>
       {/* Main Header - compact on scroll */}
-      <div className={`transition-all duration-300 ${scrolled ? 'bg-white h-[60px]' : 'bg-transparent h-[80px]'}`}>
+      <div className={`transition-all duration-300 ${scrolled ? 'bg-white h-[50px]' : 'bg-transparent h-[60px]'}`}>
         <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-8 md:gap-12 md:px-6">
           <Link href="/" className="flex items-center gap-1 whitespace-nowrap group">
-            <b className={`group-hover:text-white/80 transition-all duration-300 ${scrolled ? 'text-blue-600 text-[40px] leading-none font-extrabold tracking-[-4px]' : 'text-white text-[50px] leading-none font-extrabold tracking-[-5px] drop-shadow-lg'}`}>Dwarka</b>
-            <span className={`font-serif ml-1 transition-all duration-300 ${scrolled ? 'text-gray-800 text-[22px]' : 'text-white text-[26px] drop-shadow-md'}`}>
+            <b className={`group-hover:text-white/80 transition-all duration-300 ${scrolled ? 'text-blue-600 text-[32px] leading-none font-extrabold tracking-[-3px]' : 'text-white text-[36px] leading-none font-extrabold tracking-[-4px] drop-shadow-lg'}`}>Dwarka</b>
+            <span className={`ml-1 transition-all duration-300 ${scrolled ? 'text-gray-800 text-[18px]' : 'text-white text-[20px] drop-shadow-md'}`}>
               Properties
-              <small className={`block tracking-[2px] leading-none transition-all duration-300 ${scrolled ? 'text-gray-500 text-[8px]' : 'text-white/90 text-[9px] drop-shadow-sm'}`}>Rishton ki Shuruwat</small>
+              <small className={`block tracking-[2px] leading-none transition-all duration-300 ${scrolled ? 'text-gray-500 text-[7px]' : 'text-white/90 text-[8px] drop-shadow-sm'}`}>Rishton ki Shuruwat</small>
             </span>
           </Link>
           <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap">
@@ -79,14 +79,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="hidden items-center gap-4 md:flex whitespace-nowrap">
-            <Link href="/projects/" className={`flex items-center gap-2 transition ${scrolled ? 'text-gray-600 hover:text-blue-600' : 'text-white hover:text-white/80'} drop-shadow-md`}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              <span className="text-sm font-medium">Search</span>
-            </Link>
-            <button className="bg-orange-500 text-white rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-orange-600 transition shadow-md flex items-center gap-2">
+            <button className="bg-white text-gray-900 rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-gray-100 transition shadow-md flex items-center gap-2">
               Post Property
               <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">FREE</span>
             </button>
@@ -161,7 +154,7 @@ export function SiteHeader() {
                 </svg>
                 Search
               </Link>
-              <button className="mt-4 w-full bg-orange-500 text-white rounded-lg px-4 py-2 text-center text-sm font-semibold flex items-center justify-center gap-2">
+              <button className="mt-4 w-full bg-white text-gray-900 rounded-lg px-4 py-2 text-center text-sm font-semibold flex items-center justify-center gap-2">
                 Post Property
                 <span className="bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded">FREE</span>
               </button>
