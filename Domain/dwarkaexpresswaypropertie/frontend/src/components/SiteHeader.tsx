@@ -16,61 +16,113 @@ const nav = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-200 h-[76px]">
-      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-9 md:gap-9 md:px-4">
-        <Link href="/" className="flex items-center gap-1 whitespace-nowrap">
-          <b className="text-[55px] leading-none font-extrabold tracking-[-6px] text-[#06347e]">Dwarka</b>
-          <span className="font-serif text-[29px] ml-1 text-gray-800">
-            Expressway Properties
-            <small className="block text-[10px] tracking-[2px] leading-none text-gray-500">Rishton ki Shuruwat</small>
-          </span>
-          <span className="text-[25px] ml-2.5 mb-3 text-gray-400">⌄</span>
-        </Link>
-        <nav className="hidden items-center gap-6 flex-1 md:flex font-bold text-[14px] whitespace-nowrap text-gray-700">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="hover:text-[#06347e] transition relative"
-            >
-              {item.label}
-              {item.new && (
-                <span className="absolute -top-[14px] -right-[12px] bg-[#d71318] rounded-[20px] text-[9px] px-1.5 py-0.5 text-white">
-                  NEW
-                </span>
-              )}
-            </Link>
-          ))}
-        </nav>
-        <div className="hidden items-center gap-5 md:flex whitespace-nowrap">
-          <span className="text-[25px] text-gray-400">◎</span>
-          <button className="bg-[#ed5b54] text-white rounded-[9px] px-4 py-2 font-bold">Dubai</button>
-          <button className="bg-[#06347e] text-white rounded-[9px] px-4 py-2 font-bold">Post Property</button>
-          <span className="text-[24px] text-gray-400">♙</span>
+    <header className="sticky top-0 z-50 bg-white shadow-lg border-b border-gray-100">
+      {/* Top Bar */}
+      <div className="bg-[#06347e] text-white text-xs py-1">
+        <div className="mx-auto max-w-[1440px] px-4 flex justify-between items-center">
+          <div className="flex items-center gap-4">
+            <a href={`tel:${site.phoneHref.replace('tel:', '')}`} className="flex items-center gap-1 hover:text-gray-200 transition">
+              <span>📞</span>
+              <span>{site.phoneDisplay}</span>
+            </a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-1 hover:text-gray-200 transition">
+              <span>✉️</span>
+              <span>{site.email}</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="text-gray-300">📍 {site.areaLabel}</span>
+          </div>
         </div>
-        <button
-          type="button"
-          className="text-[26px] text-gray-600 md:hidden"
-          aria-label="Menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          ☰
-        </button>
       </div>
+
+      {/* Main Header */}
+      <div className="bg-white h-[80px]">
+        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 gap-8 md:gap-12 md:px-6">
+          <Link href="/" className="flex items-center gap-1 whitespace-nowrap group">
+            <b className="text-[50px] leading-none font-extrabold tracking-[-5px] text-[#06347e] group-hover:text-[#06347e]/80 transition">Dwarka</b>
+            <span className="font-serif text-[26px] ml-1 text-gray-800">
+              Expressway Properties
+              <small className="block text-[9px] tracking-[2px] leading-none text-gray-500">Rishton ki Shuruwat</small>
+            </span>
+          </Link>
+          <nav className="hidden items-center gap-7 flex-1 md:flex font-semibold text-[14px] whitespace-nowrap text-gray-700">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="hover:text-[#06347e] transition relative py-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#06347e] after:transition-all hover:after:w-full"
+              >
+                {item.label}
+                {item.new && (
+                  <span className="absolute -top-[12px] -right-[10px] bg-[#d71318] rounded-full text-[8px] px-1.5 py-0.5 text-white font-bold">
+                    NEW
+                  </span>
+                )}
+              </Link>
+            ))}
+          </nav>
+          <div className="hidden items-center gap-4 md:flex whitespace-nowrap">
+            <Link href="/projects/" className="flex items-center gap-2 text-gray-600 hover:text-[#06347e] transition">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <span className="text-sm font-medium">Search</span>
+            </Link>
+            <button className="bg-[#ed5b54] text-white rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-[#d44a44] transition shadow-md">
+              Dubai
+            </button>
+            <button className="bg-[#06347e] text-white rounded-[8px] px-4 py-2 font-semibold text-sm hover:bg-[#052a65] transition shadow-md">
+              Post Property
+            </button>
+          </div>
+          <button
+            type="button"
+            className="text-[28px] text-gray-600 md:hidden hover:text-[#06347e] transition"
+            aria-label="Menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
       {open ? (
-        <nav className="border-t border-gray-200 bg-white px-4 py-3 md:hidden">
+        <nav className="border-t border-gray-200 bg-white px-4 py-4 md:hidden shadow-lg">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-sm font-semibold text-gray-700"
+              className="block py-3 text-sm font-semibold text-gray-700 hover:text-[#06347e] hover:bg-gray-50 rounded-lg px-3 transition"
             >
               {item.label}
+              {item.new && (
+                <span className="ml-2 bg-[#d71318] rounded-full text-[8px] px-2 py-0.5 text-white font-bold">
+                  NEW
+                </span>
+              )}
             </Link>
           ))}
-          <a href={site.phoneHref} className="mt-2 block bg-[#06347e] text-white rounded-lg px-4 py-2 text-center text-sm font-bold">
-            Call {site.phoneDisplay}
+          <Link href="/projects/" className="mt-2 flex items-center gap-2 py-3 text-sm font-semibold text-gray-700 hover:text-[#06347e] hover:bg-gray-50 rounded-lg px-3 transition">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            Search
+          </Link>
+          <div className="mt-4 pt-4 border-t border-gray-200 flex gap-2">
+            <button className="flex-1 bg-[#ed5b54] text-white rounded-lg px-4 py-2 text-center text-sm font-semibold">
+              Dubai
+            </button>
+            <button className="flex-1 bg-[#06347e] text-white rounded-lg px-4 py-2 text-center text-sm font-semibold">
+              Post Property
+            </button>
+          </div>
+          <a href={site.phoneHref} className="mt-4 block bg-gray-100 text-gray-800 rounded-lg px-4 py-3 text-center text-sm font-semibold hover:bg-gray-200 transition">
+            📞 Call {site.phoneDisplay}
           </a>
         </nav>
       ) : null}
