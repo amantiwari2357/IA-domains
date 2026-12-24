@@ -87,104 +87,120 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero — 100acres style banner with image background */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80')" }} />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-yellow-400">{site.areaLabel} Property Experts</p>
-          <h1 className="mt-3 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">
-            Find your perfect property in <span className="text-yellow-400">{site.areaLabel}</span>
-          </h1>
-          <p className="mt-4 max-w-2xl text-base text-white/90 sm:text-lg">{site.description}</p>
+      {/* Hero — 100acres style */}
+      <section className="bg-[#083c87] overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
+        <img
+          src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
+          alt={`${site.areaLabel} Properties`}
+          className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px]"
+        />
+      </section>
 
-          {/* Search bar - 100acres style */}
-          <form onSubmit={goSearch} className="mt-8 rounded-lg bg-white p-3 text-slate-900 shadow-2xl sm:flex sm:p-2">
-            <div className="flex flex-1 gap-2 sm:gap-0">
+      {/* Search Panel */}
+      <div className="w-full max-w-[864px] mx-auto -mt-[69px] relative px-4">
+        <section className="bg-white rounded-[16px] border border-[#f0f0f0] shadow-[0_25px_50px_rgba(0,0,0,0.02)] overflow-hidden" aria-label="Find properties">
+          <div className="flex items-center justify-between p-0 gap-6 overflow-auto whitespace-nowrap border-b border-[#f7f7f7] px-8">
+            {['Cities', 'Apartments', 'Branded', 'Luxury', 'Commercial', 'Rental', 'Villas', 'Plots / Land', 'Farmhouses'].map((tab, i) => (
+              <span key={tab} className={`text-[13px] cursor-pointer py-4 ${i === 0 ? 'text-[#06347e] font-bold border-b-2 border-[#06347e]' : 'text-gray-500'}`}>
+                {tab}
+              </span>
+            ))}
+          </div>
+          <form onSubmit={goSearch} className="p-3 flex gap-2">
+            <div className="flex flex-1 gap-2 items-center p-2 bg-gray-50 rounded">
+              <span className="text-xl">♧</span>
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Search properties, localities..."
-                className="flex-1 rounded border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 sm:rounded-l-lg sm:rounded-r-none sm:border-r-0"
+                placeholder="Search City, Locality or Project…"
+                className="flex-1 bg-transparent outline-none text-sm"
               />
-            </div>
-            <div className="mt-2 flex gap-2 sm:mt-0">
-              <select
-                value={locality}
-                onChange={(e) => setLocality(e.target.value)}
-                className="flex-1 rounded border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-blue-500 sm:w-40 sm:rounded-none sm:border-r-0"
-              >
-                <option value="">All localities</option>
-                {topLocalities.map(([l]) => <option key={l} value={l}>{l}</option>)}
-              </select>
-              <button type="submit" className="rounded bg-red-600 px-8 py-3 text-sm font-bold text-white transition hover:bg-red-700 sm:rounded-r-lg">
-                Search
+              <button type="button" className="text-xl">♩</button>
+              <button type="submit" className="bg-[#06347e] text-white rounded-full w-9 h-9 flex items-center justify-center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="m15 15 6 6" />
+                </svg>
               </button>
             </div>
-          </form>
-
-          {heroProjects.length ? (
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {heroProjects.map((p, i) => (
-                <Link
-                  key={p.slug || i}
-                  href={`/projects/${encodeURIComponent(p.slug || "")}/`}
-                  className="group overflow-hidden rounded-xl border border-white/20 bg-white/10 backdrop-blur transition hover:bg-white/20"
-                >
-                  <div className="h-32 overflow-hidden bg-slate-800">
-                    {p.main_image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.main_image} alt={p.project_name || ""} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                    ) : null}
-                  </div>
-                  <div className="p-3">
-                    <p className="truncate text-sm font-bold">{p.project_name || p.title}</p>
-                    <p className="mt-0.5 truncate text-xs text-white/70">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
-                    <p className="mt-1 text-xs font-bold text-green-400">{p.price_range || p.asking_price || "View details"}</p>
-                  </div>
-                </Link>
-              ))}
+            <div className="flex items-center gap-2 text-sm text-gray-500">
+              <small>{site.areaLabel}</small>
+              <span>📍</span>
+              <small>Map</small>
             </div>
-          ) : null}
+          </form>
+        </section>
+      </div>
+
+      {/* Featured Banner */}
+      <div className="mt-5">
+        <img
+          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80"
+          alt="Featured Projects"
+          className="w-full min-h-[76px] object-cover"
+        />
+      </div>
+
+      {/* Recommended */}
+      <section id="recommended" className="recommended section-container py-14">
+        <div className="section-heading max-w-[1440px] mx-auto px-4">
+          <h1 className="text-[38px] font-extrabold tracking-[-1px]">
+            <span className="text-[#06347e]">{site.name.toUpperCase()}</span> RECOMMENDED
+          </h1>
+          <div className="red-line h-1 w-16 bg-[#d71318] mt-2"></div>
+          <p className="mt-2 text-gray-600">Discover premium properties handpicked for luxury living and exceptional investment returns</p>
+        </div>
+        <div className="recommended-grid max-w-[1440px] mx-auto px-4 mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {featured.loading ? (
+            Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-72 animate-pulse rounded bg-gray-200" />)
+          ) : (
+            featured.items.slice(0, 8).map((p, i) => (
+              <article key={p.slug || i} className="recommended-card">
+                <div className="property-photo h-[260px] overflow-hidden rounded-t-lg">
+                  {p.main_image ? (
+                    <img src={p.main_image} alt={p.project_name || ""} className="w-full h-full object-cover" />
+                  ) : null}
+                </div>
+                <div className="p-4 border border-t-0 border-gray-200 rounded-b-lg">
+                  <p className="text-sm font-bold text-[#06347e]">{p.project_name || p.title}</p>
+                  <p className="text-xs text-gray-500 mt-1">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
+                  <p className="text-lg font-bold text-[#d71318] mt-2">{p.price_range || p.asking_price || "View details"}</p>
+                </div>
+              </article>
+            ))
+          )}
         </div>
       </section>
 
-      {/* Featured */}
-      <Section
-        eyebrow="Featured"
-        title={`Handpicked launches in ${site.areaLabel}`}
-        href="/projects/"
-        loading={featured.loading}
-        items={featured.items}
-      />
-
       {/* Trending */}
-      <Section
-        eyebrow="Trending"
-        title="Most searched this week"
-        href="/projects/?sort=trending"
-        loading={trending.loading}
-        items={trending.items}
-        alt
-      />
-
-      {/* Luxury / Villa */}
-      <Section
-        eyebrow="Luxury"
-        title="Villas & premium residences"
-        href="/projects/?q=villa"
-        loading={luxury.loading}
-        items={luxury.items.filter((p) => /villa|farm|estate|premium/i.test(`${p.project_name} ${p.property_subtype} ${p.tags?.join(" ") || ""}`))}
-      />
-
-      {/* Commercial */}
-      <Section
-        eyebrow="Commercial"
-        title="Offices, retail & investment-grade assets"
-        href="/projects/?type=Commercial"
-        loading={commercial.loading}
-        items={commercial.items}
-        alt
-      />
+      <section id="trending" className="trending section-container py-14">
+        <div className="trending-main max-w-[1440px] mx-auto px-4">
+          <div className="trending-heading flex items-end justify-between mb-8">
+            <h2 className="text-[28px] font-extrabold text-[#06347e]">TRENDING PROJECTS IN {site.areaLabel.toUpperCase()}</h2>
+            <a href="/projects/" className="text-[#06347e] font-bold hover:underline">View All</a>
+          </div>
+          <div className="trending-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {trending.loading ? (
+              Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-72 animate-pulse rounded bg-gray-200" />)
+            ) : (
+              trending.items.slice(0, 8).map((p, i) => (
+                <article key={p.slug || i} className="trending-card">
+                  <div className="trend-photo h-[220px] overflow-hidden rounded-t-lg">
+                    {p.main_image ? (
+                      <img src={p.main_image} alt={p.project_name || ""} className="w-full h-full object-cover" />
+                    ) : null}
+                  </div>
+                  <div className="trend-content p-4 border border-t-0 border-gray-200 rounded-b-lg">
+                    <p className="text-sm font-bold text-[#06347e]">{p.project_name || p.title}</p>
+                    <p className="text-xs text-gray-500 mt-1">{[p.locality || p.sector, p.corridor].filter(Boolean).join(" · ")}</p>
+                    <p className="text-lg font-bold text-[#d71318] mt-2">{p.price_range || p.asking_price || "View details"}</p>
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* Localities + Builders */}
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2">

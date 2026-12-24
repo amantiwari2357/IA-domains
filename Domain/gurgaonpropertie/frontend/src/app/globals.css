@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   --background: #ffffff;
@@ -19,6 +20,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
+  font-family: Inter, Arial, sans-serif;
 }
 
 a {
@@ -27,4 +29,80 @@ a {
 
 img {
   max-width: 100%;
+}
+
+/* 100acres Styles */
+.section-container {
+  width: calc(100% - 32px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.section-heading h1 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.red-line {
+  height: 4px;
+  width: 64px;
+  background: #d71318;
+  margin-top: 8px;
+}
+
+.recommended-card,
+.trending-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.3s;
+}
+
+.recommended-card:hover,
+.trending-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.property-photo,
+.trend-photo {
+  overflow: hidden;
+}
+
+.property-photo img,
+.trend-photo img {
+  transition: transform 0.3s;
+}
+
+.recommended-card:hover .property-photo img,
+.trending-card:hover .trend-photo img {
+  transform: scale(1.05);
+}
+
+.chat-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  background: #06347e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.chat-bubble .online {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 12px;
+  height: 12px;
+  background: #22c55e;
+  border-radius: 50%;
+  border: 2px solid #06347e;
 }
