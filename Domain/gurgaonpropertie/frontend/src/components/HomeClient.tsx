@@ -101,30 +101,41 @@ export function HomeClient() {
 
   return (
     <>
-      {/* Hero — Enhanced with gradient overlay */}
-      <section className="relative bg-gray-100 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
+      {/* Hero — 99acres style with orange gradient */}
+      <section className="relative bg-gradient-to-r from-orange-500 to-orange-600 overflow-hidden" aria-label={`${site.areaLabel} Properties`}>
         <img
           src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1920&q=80"
           alt={`${site.areaLabel} Properties`}
-          className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px]"
+          className="w-full aspect-[1353/314] object-cover min-h-[220px] md:min-h-[390px] opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06347e]/70 to-[#06347e]/30"></div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center text-white px-4">
-            <h1 className="text-3xl md:text-5xl font-black mb-2 drop-shadow-lg">
-              Find Your Dream Property in {site.areaLabel}
+        <div className="absolute inset-0 bg-gradient-to-r from-orange-600/90 via-orange-500/70 to-transparent"></div>
+        <div className="absolute inset-0 flex items-center px-8 md:px-16">
+          <div className="text-white max-w-2xl">
+            <h1 className="text-4xl md:text-6xl font-black mb-2 tracking-tight">
+              {site.name}
             </h1>
-            <p className="text-sm md:text-lg font-medium drop-shadow-md">
-              Verified listings · Trusted builders · Best prices
+            <p className="text-lg md:text-2xl font-light mb-4 opacity-95">
+              Premium Properties in {site.areaLabel}
             </p>
+            <div className="flex items-center gap-3 text-sm md:text-base font-medium opacity-90">
+              <span>Verified Listings</span>
+              <span className="text-orange-200">·</span>
+              <span>Trusted Builders</span>
+              <span className="text-orange-200">·</span>
+              <span>Best Prices</span>
+            </div>
+          </div>
+          <div className="ml-auto text-white text-right hidden md:block">
+            <p className="text-sm font-medium opacity-80">JOINT VENTURE PARTNER</p>
+            <p className="text-lg font-bold">Investors Avenue</p>
           </div>
         </div>
       </section>
 
-      {/* Search Panel - Enhanced with icons */}
+      {/* Search Panel - 99acres style */}
       <div className="w-full max-w-[900px] mx-auto -mt-[80px] relative px-4 z-10">
         <section className="bg-white rounded-[20px] border border-gray-200 shadow-[0_30px_60px_rgba(0,0,0,0.12)] overflow-hidden" aria-label="Find properties">
-          {/* Tabs with icons */}
+          {/* Tabs - 99acres style with blue underline */}
           <div className="flex items-center justify-between p-0 gap-2 overflow-x-auto whitespace-nowrap border-b border-gray-200 px-6 py-4 scrollbar-hide">
             {tabs.map((tab, i) => {
               const Icon = tab.icon;
@@ -132,26 +143,29 @@ export function HomeClient() {
                 <button
                   key={tab.label}
                   onClick={() => setActiveTab(i)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
+                  className={`flex items-center gap-2 px-4 py-2 text-[13px] font-semibold transition-all relative ${
                     activeTab === i
-                      ? 'bg-[#06347e] text-white shadow-md'
-                      : 'text-gray-600 hover:bg-gray-100'
+                      ? 'text-gray-900'
+                      : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   <Icon size={16} />
                   {tab.label}
+                  {activeTab === i && (
+                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600"></span>
+                  )}
                 </button>
               );
             })}
           </div>
           <form onSubmit={goSearch} className="p-4 flex gap-3 flex-col sm:flex-row">
-            <div className="flex flex-1 gap-3 items-center p-3 bg-gray-50 rounded-xl border-2 border-transparent focus-within:border-[#06347e] transition-all">
+            <div className="flex flex-1 gap-3 items-center p-3 bg-gray-50 rounded-xl border-2 border-transparent focus-within:border-blue-600 transition-all">
               <MapPin className="text-gray-400" size={20} />
               <input
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search City, Locality or Project…"
-                className="flex-1 bg-transparent outline-none text-sm placeholder-gray-400"
+                className="flex-1 bg-transparent outline-none text-sm text-gray-900 placeholder-gray-500"
               />
               {q && (
                 <button
@@ -162,24 +176,24 @@ export function HomeClient() {
                   <X size={18} />
                 </button>
               )}
-              <button type="button" className="text-gray-400 hover:text-[#06347e] transition">
+              <button type="button" className="text-gray-400 hover:text-blue-600 transition">
                 <Mic size={20} />
               </button>
               <button
                 type="submit"
-                className="bg-[#06347e] text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-[#052a65] transition shadow-md"
+                className="bg-blue-600 text-white rounded-full w-10 h-10 flex items-center justify-center hover:bg-blue-700 transition shadow-md"
               >
                 <Search size={20} />
               </button>
             </div>
             <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 rounded-xl border border-gray-200">
-              <MapPin className="text-[#06347e]" size={18} />
-              <span className="text-sm font-semibold text-gray-700">{site.areaLabel}</span>
+              <MapPin className="text-blue-600" size={18} />
+              <span className="text-sm font-semibold text-gray-900">{site.areaLabel}</span>
               <ChevronDown className="text-gray-400" size={16} />
             </div>
             <button
               type="button"
-              className="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-[#06347e] hover:text-[#06347e] transition font-semibold text-sm whitespace-nowrap"
+              className="flex items-center gap-2 px-5 py-3 bg-white rounded-xl border border-gray-200 hover:border-blue-600 hover:text-blue-600 transition font-semibold text-sm whitespace-nowrap text-gray-700"
             >
               <MapPin size={18} />
               <span>Map View</span>
